@@ -1,0 +1,215 @@
+.reg-page {
+    min-height: 100vh;
+    width: 100%;
+    background-image: url('../../assets/mobile register img.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.Reg-box{
+    background-color: whitesmoke;
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+    position: absolute;
+    top: 370px;
+    border-top-left-radius: 50px ;
+    border-top-right-radius: 50px ;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-image{
+width: 50px;
+object-fit: cover;
+height: 50px;
+position: relative;
+top: 12px;
+margin-right: 10px;
+}
+
+.reg-box-title{
+font-family: Arial, Helvetica, sans-serif;
+}
+
+.sub-head-reg,.reg-box-title,.reg-box-para{
+    align-self: center ;
+}
+
+.reg-box-para{
+    color: rgb(80, 70, 70);
+}
+
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 340px;
+    padding: 8px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+
+.google-btn:hover{
+    background-color: rgb(70, 10, 182);
+}
+.google-img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.email-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.email-divider::before,
+.email-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #d5c7ef;
+}
+
+.email-divider span {
+    color: #4010b6;
+    font-size: 14px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #d5c7ef;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    color: #454568;
+}
+
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: #161633;
+}
+
+.input-box input::placeholder {
+    color: #454568;
+}
+
+.input-box svg {
+    flex-shrink: 0;
+}
+
+.eye-icon {
+    margin-left: auto;
+    cursor: pointer;
+}
+
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.check-box {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid #5b21b6;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 11px;
+}
+
+.check-box:checked {
+    background-color: #5b21b6;
+}
+
+
+.check-box:checked::after {
+    content: "✓";
+    display: block;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    line-height: 20px;
+}
+
+
+.terms-agree {
+    font-size: 14px;
+    color: #161633;
+    line-height: 1.5;
+    cursor: pointer;
+    align-self: center;
+}
+
+.terms-link {
+    color: #2c0964;
+    text-decoration: underline;
+    font-weight: 600;
+    
+}
+
+.terms-link:visited{
+    color: #2c0964;;
+}
+
+.create-btn{
+    width: 380px;
+    margin: auto;
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(110deg, #9B4DFA 0%, #6D28D9 50%, #4C1DCD 100%);
+
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.create-btn:hover{
+       background: linear-gradient(110deg, #6429ac 0%, #413357 50%, #11023a 100%);
+
+}
+
+.login-para{
+    text-align: center;
+    font-size: 15px;
+    font-family: sans-serif;
+}

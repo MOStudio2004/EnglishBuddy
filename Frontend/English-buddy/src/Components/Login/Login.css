@@ -120,6 +120,8 @@ font-family: Arial, Helvetica, sans-serif;
     background: transparent;
     font-size: 15px;
     color: #161633;
+    padding: 10px;
+    border-radius: 10px;
 }
 
 .input-box input::placeholder {
@@ -135,6 +137,9 @@ font-family: Arial, Helvetica, sans-serif;
     cursor: pointer;
 }
 
+.input-box input:focus{
+border: 1px solid #2c0964;
+}
 .terms {
     display: flex;
     align-items: center;
@@ -212,4 +217,34 @@ font-family: Arial, Helvetica, sans-serif;
     text-align: center;
     font-size: 15px;
     font-family: sans-serif;
+}
+
+.desk{
+    display: none;
+}
+@media (min-width: 769px){
+.reg-page{
+    background-image: none;
+}
+.desk{
+    display: block;
+    position: relative;
+    left: -400px;
+    width: 600px;
+    height: 840px;
+    object-fit: cover;
+}
+    .Reg-box{
+    background-color: rgb(241, 237, 237);
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    position: absolute;
+    top:20px;
+    left: 700px;
+    padding: 10px;
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+}
 }

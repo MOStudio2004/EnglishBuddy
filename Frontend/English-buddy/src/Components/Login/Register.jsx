@@ -1,11 +1,17 @@
 import "./Login.css";
 import Logo from "../../assets/LOGO.png";
 import google from "../../assets/google-color.svg";
+import bg from "../Login/Register page t.png"
 import { UserRound, Mail, LockKeyhole, EyeOff } from "lucide-react";
+import { Link } from "react-router";
+
 function Register() {
   return (
     <>
       <main className="reg-page">
+        <div className="desktop-view">
+          <img className="desk" src={bg} alt="bg" />
+        </div>
         <div className="Reg-box">
           <h2 className="reg-box-title">
             <img className="title-image" src={Logo} alt="english buddy logo" />
@@ -60,7 +66,7 @@ function Register() {
             </label>
           </div>
           <button className="create-btn" type="submit">Create Account</button>
-          <p className="login-para">Already have an account?<a className="login-link" href="#"> Login</a></p>
+          <p className="login-para">Already have an account?<Link className="login-link" to="/"> Login</Link></p>
         </div>
       </main>
     </>

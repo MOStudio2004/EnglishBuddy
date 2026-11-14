@@ -1,9 +1,10 @@
 import "./Login.css";
 import Logo from "../../assets/LOGO.png";
-import google from "../../assets/google-color.svg";
-import bg from "../Login/Register page t.png"
+//import google from "../../assets/google-color.svg";
+import bg from "../Login/Register page t.png";
 import { UserRound, Mail, LockKeyhole, EyeOff } from "lucide-react";
 import { Link } from "react-router";
+import { GoogleLogin } from "@react-oauth/google";
 
 function Register() {
   return (
@@ -21,10 +22,34 @@ function Register() {
           <p className="reg-box-para">
             Start your English journey with EnglishBuddy.
           </p>
-          <button className="google-btn" type="button">
-            <img className="google-img" src={google} alt="googlelogo" />
-            Continue With Google
-          </button>
+          <GoogleLogin
+            onSuccess={async (credentialResponse) => {
+              const idToken = credentialResponse.credential;
+
+              try {
+                const response = await fetch(
+                  "http://localhost:5000/api/auth/google",
+                  {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ idToken }),
+                  },
+                );
+
+                const data = await response.json();
+
+                console.log("BACKEND STATUS:", response.status);
+                console.log("BACKEND RESPONSE:", data);
+              } catch (error) {
+                console.error("BACKEND CONNECTION ERROR:", error);
+              }
+            }}
+            onError={() => {
+              console.log("GOOGLE LOGIN FAILED");
+            }}
+          />
           <div className="email-divider">
             <span>or sign up with email</span>
           </div>
@@ -65,8 +90,16 @@ function Register() {
               </a>
             </label>
           </div>
-          <button className="create-btn" type="submit">Create Account</button>
-          <p className="login-para">Already have an account?<Link className="login-link" to="/"> Login</Link></p>
+          <button className="create-btn" type="submit">
+            Create Account
+          </button>
+          <p className="login-para">
+            Already have an account?
+            <Link className="login-link" to="/">
+              {" "}
+              Login
+            </Link>
+          </p>
         </div>
       </main>
     </>

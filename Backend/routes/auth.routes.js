@@ -2,12 +2,15 @@ const express = require("express");
 
 const router = express.Router();
 
-const {register, login } = require("../controllers/auth.controller");
+const {register, login , googleAuth } = require("../controllers/auth.controller");
 //Reg
 
 
 router.post("/reg" , register);
 
+// google
+
+router.post("/google" , googleAuth);
 
 //LOGIN
 

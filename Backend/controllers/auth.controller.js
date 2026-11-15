@@ -1,6 +1,6 @@
 const pool = require("../config/db");
 const bcrypt = require("bcrypt");
-
+const jwt = require("jsonwebtoken")
 const { OAuth2Client } = require("google-auth-library");
 
 //cREATE GOOGLE CLIENT
@@ -9,7 +9,16 @@ const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const register = async (req, res) => {
   // get data from frontend
-  const { fullName, email, password } = req.body || {};
+  const { fullName, email, password, acceptedTerms } = req.body || {};
+
+
+    // check terms
+  if(acceptedTerms !== true){
+    return res.status(400).json({
+      status:"error",
+      message:"Please accept Terms of Service and Privacy Policy"
+    })
+  }
 
   // input validation
   if (
@@ -96,8 +105,15 @@ const register = async (req, res) => {
 
 const googleAuth = async (req, res) => {
   // get id from react
-  const { idToken } = req.body || {};
+  const { idToken , acceptedTerms} = req.body || {};
 
+  // check terms
+  if(acceptedTerms !== true){
+    return res.status(400).json({
+      status:"error",
+      message:"Please accept Terms of Service and Privacy Policy"
+    })
+  }
   // check if it's empty
   if ( typeof idToken !== "string" || !idToken.trim()) {
     return res.status(400).json({
@@ -166,7 +182,7 @@ const googleAuth = async (req, res) => {
   }
 try{
   const newUser = await pool.query(
-    `INSERT INTO users (full_name , email, password_hash , email_verified, google_sub) VALUES ($1,$2,NULL,TRUE,$3) RETURNING id, full_name, email, email_verified , created_at`,
+    `INSERT INTO users (full_name , email, password_hash , email_verified, google_sub,terms_accepted_at , terms_version) VALUES ($1,$2,NULL,TRUE,$3,NULL,NULL) RETURNING id, full_name, email, email_verified , created_at`,
     [fullName, email, payload.sub],
   );
   return res.status(201).json({
@@ -185,8 +201,122 @@ throw error;
 }
 
 };
-const login = (req, res) => {
-  res.send("login controller is working");
+
+
+
+
+// Login 
+
+
+
+const login = async (req, res) => {
+    const { email, password } = req.body || {};
+
+
+
+  try{
+
+        // input validation
+  if (
+    typeof password !== "string" ||
+    typeof email !== "string"
+  ) {
+    return res.status(400).json({
+      status: "error",
+      message: "all fields must be string",
+    });
+  }
+
+    if (!email.trim() || !password) {
+    return res.status(400).json({
+      status: "error",
+      message: "All fields are required",
+    });
+  }
+  const cleanEmail = email.trim().toLowerCase();
+
+
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(cleanEmail)) {
+    return res.status(400).json({
+      status: "error",
+      message: "Please enter a valid email",
+    });
+  }
+
+
+
+  // database validation
+  const result = await pool.query("SELECT id, full_name , password_hash FROM users WHERE email = $1", [
+    cleanEmail,
+  ]);
+  
+  // check if the user exist
+  if (result.rows.length === 0) {
+    return res.status(401).json({
+      status: "error",
+      message: "Invalid email or password",
+    });
+  }
+
+  // check if a google btn user trying to sign in form so tha password will be null
+  if (!result.rows[0].password_hash) {
+    return res.status(401).json({
+      status: "error",
+      message: "Please Sign in using Google",
+    });
+  }
+
+
+  //check if password is right
+  const isPasswordValid = await bcrypt.compare(password,result.rows[0].password_hash);
+
+  if(!isPasswordValid){
+      return res.status(401).json({
+      status: "error",
+      message: "Invalid email or password",
+    });
+  }
+
+  // create jwt 
+  const token = jwt.sign(
+    {userId: result.rows[0].id },
+    process.env.JWT_SECRET,
+    {expiresIn: "7d"}
+  );
+
+
+  // store jwt in token
+  
+  res.cookie("token" , token , {
+    httpOnly:true,
+    secure:process.env.NODE_ENV === "production",
+    sameSite:"lax",
+    maxAge: 7 * 24 *60 * 60 * 1000,
+
+  });
+
+  return res.status(200).json({
+    status:"success",
+    message:"Login successful",
+    user:{
+      id: result.rows[0].id,
+      fullName:result.rows[0].full_name,
+      email:cleanEmail,
+    },
+  });
+
+  }catch(error){
+    console.log("Login Erorr:" , error)
+    return res.status(500).json({
+      status:"error",
+      message:"Internal server error"
+    })
+    throw error;
+  }
+
 };
 
 module.exports = {

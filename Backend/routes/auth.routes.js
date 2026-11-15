@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const {register, login , googleAuth } = require("../controllers/auth.controller");
+
 //Reg
 
 
@@ -16,6 +17,8 @@ router.post("/google" , googleAuth);
 
 
 router.post("/login" ,login)
+
+
 
 
 module.exports = router;

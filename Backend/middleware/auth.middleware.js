@@ -1,42 +1,45 @@
 const jwt = require("jsonwebtoken");
 
-const authMiddleware = (req , res , next) => {
-const authHeader = req.headers.authorization;
+const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization;
 
+  // this so backend could handle platforms
+  let token;
 
-// this so backend could handle platforms
-const token = authHeader && authHeader.startsWith("Bearer ") ? authHeader.split(" ")[1] : req.cookies?.token;
-
-if(!token){
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    token = authHeader.split(" ")[1];
+    req.authType = "bearer";
+  } else {
+    token = req.cookies?.token;
+    req.authType = "cookie";
+  }
+  if (!token) {
     return res.status(401).json({
-        status:"error",
-        message: "Authentication required",
+      status: "error",
+      message: "Authentication required",
     });
-}
-let decoded
-try {
-     decoded = jwt.verify(token, process.env.JWT_SECRET);
-} catch (error) {
+  }
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
     return res.status(401).json({
-        status:"error",
-        message:"Invalid or expired token"
-    })
-}
+      status: "error",
+      message: "Invalid or expired token",
+    });
+  }
 
-
-if(!decoded.userId){
+  if (!decoded.userId) {
     return res.status(401).json({
-        status:"error",
-        message:"Invalid token payload"
-    })
-}
-req.user={
-    userId : decoded.userId,
+      status: "error",
+      message: "Invalid token payload",
+    });
+  }
+  req.user = {
+    userId: decoded.userId,
+  };
+
+  next();
 };
-
-next();
-
-};
-
 
 module.exports = authMiddleware;

@@ -116,6 +116,11 @@ font-family: Arial, Helvetica, sans-serif;
     color: #454568;
 }
 
+.eye-btn{
+    border: none;
+    background-color: rgba(245, 245, 245, 0.034);
+    cursor: pointer;
+}
 .input-box input {
     flex: 1;
     min-width: 0;
@@ -198,7 +203,8 @@ border: 1px solid #2c0964;
 
 .create-btn{
     width: 380px;
-    margin: auto;
+   position: relative;
+   left: 100px;
     padding: 15px 20px;
 
     border: none;

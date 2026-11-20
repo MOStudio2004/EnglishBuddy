@@ -40,7 +40,7 @@ const register = async (req, res) => {
   }
 
   const cleanName = fullName?.trim();
-  const cleanEmail = email?.trim();
+  const cleanEmail = email.trim().toLowerCase();
 
   if (cleanName.length < 3 || cleanName.length > 100) {
     return res.status(400).json({
@@ -49,7 +49,7 @@ const register = async (req, res) => {
     });
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!emailRegex.test(cleanEmail)) {
     return res.status(400).json({
@@ -66,6 +66,7 @@ const register = async (req, res) => {
   }
 
   // database validation
+  try {
   const result = await pool.query("SELECT id FROM users WHERE email = $1", [
     cleanEmail,
   ]);
@@ -79,13 +80,13 @@ const register = async (req, res) => {
 
   const passwordHash = await bcrypt.hash(password, 12);
 
-  try {
+
     const newUser = await pool.query(
       `INSERT INTO users (full_name , email , password_hash) VALUES ($1, $2 , $3) RETURNING id, full_name,email,created_at`,
       [cleanName, cleanEmail, passwordHash],
     );
 
-    res.status(201).json({
+    return res.status(201).json({
       status: "success",
       message: "Account Created Succesfully",
       user: newUser.rows[0],
@@ -97,110 +98,189 @@ const register = async (req, res) => {
         message: "this email is already registered",
       });
     }
-    throw error;
+    
+    console.error("Registration error:", error.message);
+
+return res.status(500).json({
+  status: "error",
+  message: "Internal server error",
+});
   }
 
-  // succes state
+  
 };
 
-const googleAuth = async (req, res) => {
-  // get id from react
-  const { idToken , acceptedTerms} = req.body || {};
 
-  // check terms
-  if(acceptedTerms !== true){
-    return res.status(400).json({
-      status:"error",
-      message:"Please accept Terms of Service and Privacy Policy"
-    })
-  }
-  // check if it's empty
-  if ( typeof idToken !== "string" || !idToken.trim()) {
-    return res.status(400).json({
-      status: "error",
-      message: "Google id token is required",
-    });
-  }
 
-  let ticket;
+const verifyGoogleToken = async (idToken) => {
+  if (typeof idToken !== "string" || !idToken.trim()) {
+    return null;
+  }
 
   try {
-    ticket = await googleClient.verifyIdToken({
-      idToken: idToken,
+    const ticket = await googleClient.verifyIdToken({
+      idToken,
       audience: process.env.GOOGLE_CLIENT_ID,
     });
-  } catch (error) {
-    return res.status(401).json({
-      status: "error",
-      message: "Invalid Google Id Token",
-    });
-  }
-  const payload = ticket.getPayload();
 
-  if (!payload || !payload.sub || !payload.email) {
+    const payload = ticket.getPayload();
+
+    if (
+      !payload ||
+      !payload.sub ||
+      !payload.email ||
+      payload.email_verified !== true
+    ) {
+      return null;
+    }
+
+    return payload;
+  } catch (error) {
+    return null;
+  }
+};
+
+
+const googleLogin = async (req, res) => {
+  const { idToken } = req.body || {};
+
+  const payload = await verifyGoogleToken(idToken);
+
+  if (!payload) {
     return res.status(401).json({
       status: "error",
       message: "Invalid Google account information",
     });
   }
 
-  if (payload.email_verified !== true) {
-    return res.status(401).json({
-      status: "error",
-      message: " Google account must be verified",
+  try {
+    const result = await pool.query(
+      "SELECT id, full_name, email FROM users WHERE google_sub = $1",
+      [payload.sub]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        status: "error",
+        message: "Google account not found. Please register first.",
+      });
+    }
+
+    const user = result.rows[0];
+
+    const token = jwt.sign(
+      { userId: user.id },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-  }
 
-  const existingGoogleUser = await pool.query(
-    "SELECT id, full_name, email FROM users WHERE google_sub = $1",
-    [payload.sub],
-  );
-
-  if (existingGoogleUser.rows.length > 0) {
     return res.status(200).json({
       status: "success",
-      message: "Google account already exists",
-      user: existingGoogleUser.rows[0],
+      message: "Google login successful",
+      user,
+    });
+  } catch (error) {
+    console.error("Google login error:", error.message);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
     });
   }
-
-  const fullName = (payload.name?.trim() || payload.email.split("@")[0]).trim().slice(0,100);
-
-  const email = payload.email.trim().toLowerCase();
-
-  const existingEmailUser = await pool.query(
-    "SELECT id FROM users WHERE email = $1",
-    [email],
-  );
-
-  if (existingEmailUser.rows.length > 0) {
-    return res.status(409).json({
-      status: "error",
-      message:
-        "An account with this email already exists. Please sign in using your email and password.",
-    });
-  }
-try{
-  const newUser = await pool.query(
-    `INSERT INTO users (full_name , email, password_hash , email_verified, google_sub,terms_accepted_at , terms_version) VALUES ($1,$2,NULL,TRUE,$3,NULL,NULL) RETURNING id, full_name, email, email_verified , created_at`,
-    [fullName, email, payload.sub],
-  );
-  return res.status(201).json({
-    status:"success",
-    message:"Google account created successfully",user:newUser.rows[0]
-  });
-}catch(error){
-if (error.code === "23505"){
-      return res.status(409).json({
-      status: "error",
-      message:
-        "An account with this email already exists.",
-    });
-}
-throw error;
-}
-
 };
+
+
+
+
+const googleRegister = async (req, res) => {
+  const { idToken, acceptedTerms } = req.body || {};
+
+  if (acceptedTerms !== true) {
+    return res.status(400).json({
+      status: "error",
+      message: "Please accept Terms of Service and Privacy Policy",
+    });
+  }
+
+  const payload = await verifyGoogleToken(idToken);
+
+  if (!payload) {
+    return res.status(401).json({
+      status: "error",
+      message: "Invalid Google account information",
+    });
+  }
+
+  try {
+    const email = payload.email.trim().toLowerCase();
+
+    const existingUser = await pool.query(
+      "SELECT id FROM users WHERE email = $1 OR google_sub = $2",
+      [email, payload.sub]
+    );
+
+    if (existingUser.rows.length > 0) {
+      return res.status(409).json({
+        status: "error",
+        message: "An account with this email already exists. Please sign in.",
+      });
+    }
+
+    const fullName = (
+      payload.name?.trim() || email.split("@")[0]
+    ).slice(0, 100);
+
+    const newUser = await pool.query(
+      `INSERT INTO users
+      (full_name, email, password_hash, email_verified, google_sub, terms_accepted_at, terms_version)
+      VALUES ($1, $2, NULL, TRUE, $3, NULL, NULL)
+      RETURNING id, full_name, email, email_verified, created_at`,
+      [fullName, email, payload.sub]
+    );
+
+    const token = jwt.sign(
+      { userId: newUser.rows[0].id },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    return res.status(201).json({
+      status: "success",
+      message: "Google account created successfully",
+      user: newUser.rows[0],
+    });
+
+  } catch (error) {
+    console.error("Google registration error:", error);
+
+    if (error.code === "23505") {
+      return res.status(409).json({
+        status: "error",
+        message: "An account with this email already exists.",
+      });
+    }
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
+    });
+  }
+};
+
 
 
 
@@ -237,7 +317,7 @@ const login = async (req, res) => {
 
 
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!emailRegex.test(cleanEmail)) {
     return res.status(400).json({
@@ -309,12 +389,12 @@ const login = async (req, res) => {
   });
 
   }catch(error){
-    console.log("Login Erorr:" , error)
+    console.error("Login error:", error.message);
     return res.status(500).json({
       status:"error",
       message:"Internal server error"
     })
-    throw error;
+   
   }
 
 };
@@ -322,5 +402,6 @@ const login = async (req, res) => {
 module.exports = {
   register,
   login,
-  googleAuth,
+  googleLogin,
+  googleRegister,
 };

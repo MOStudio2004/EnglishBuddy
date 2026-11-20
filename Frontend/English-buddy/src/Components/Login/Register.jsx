@@ -1,6 +1,6 @@
 import "./Login.css";
 import bg from "../Login/Register page t.png";
-import { UserRound, Mail, LockKeyhole, EyeOff } from "lucide-react";
+import { UserRound, Mail, LockKeyhole, EyeOff , Eye } from "lucide-react";
 import { Link } from "react-router";
 import { GoogleLogin } from "@react-oauth/google";
 import { useState } from "react";
@@ -13,6 +13,9 @@ function Register() {
   const [confirmPassword,setConfirmPassword] = useState("");  
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("")
+  const [eye , setEye] = useState(false);
+  const [eyeConf , setEyeConf] = useState(false);
+  const [csrfToken, setCsrfToken] = useState("");
   async function handleRegister(e) {
     e.preventDefault();
 
@@ -86,9 +89,10 @@ setMessage(data.message);
 
               try {
                 const response = await fetch(
-                  "http://localhost:5000/api/auth/google",
+                  "http://localhost:5000/api/auth/google/register",
                   {
                     method: "POST",
+                    credentials: "include",
                     headers: {
                       "Content-Type": "application/json",
                     },
@@ -105,8 +109,29 @@ setMessage(data.message);
                   return
                 }
 
-                setStatus("success");
-                setMessage(data.message);
+const csrfResponse = await fetch(
+  "http://localhost:5000/api/auth/csrf-token",
+  {
+    method: "GET",
+    credentials: "include",
+  }
+);
+
+const csrfData = await csrfResponse.json();
+
+if (!csrfResponse.ok) {
+  throw new Error(csrfData.message || "Failed to get CSRF token");
+}
+
+if (!csrfData.csrfToken) {
+  throw new Error("CSRF token is missing");
+}
+
+setCsrfToken(csrfData.csrfToken);
+
+setStatus("success");
+setMessage(data.message);
+
 
               } catch  {
                 setStatus("error");
@@ -134,14 +159,14 @@ setMessage(data.message);
 
             <div className="input-box">
               <LockKeyhole size={22} />
-              <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" />
-              <EyeOff size={22} className="eye-icon" />
+              <input value={password} onChange={(e) => setPassword(e.target.value)} type={eye ? "text" : "password"} placeholder="Password" required />
+              <button type="button" className="eye-btn" onClick={() => setEye(!eye)}>{eye ? <Eye size={22} /> : <EyeOff size={22} />}</button>
             </div>
 
             <div className="input-box">
               <LockKeyhole size={22} />
-              <input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type="password" placeholder="Confirm Password" />
-              <EyeOff size={22} className="eye-icon" />
+              <input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type={eyeConf ? "text" : "password"} placeholder="Confirm Password" />
+              <button type="button" className="eye-btn" onClick={() => setEyeConf(!eyeConf)}>{eyeConf ? <Eye size={22} /> : <EyeOff size={22} />}</button>
             </div>
             <div className="terms">
               <input

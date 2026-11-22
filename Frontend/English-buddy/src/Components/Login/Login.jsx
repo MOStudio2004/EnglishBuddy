@@ -5,6 +5,7 @@ import bg from "../Login/Register page t.png";
 import { Mail, LockKeyhole, EyeOff , Eye } from "lucide-react";
 import { Link } from "react-router";
 import { useState } from "react";
+import { useNavigate } from "react-router";
 function Login() {
   const [email,setEmail] = useState("");
   const [password,setPassword] = useState("");
@@ -12,6 +13,7 @@ function Login() {
   const [status, setStatus] = useState("");
 const [csrfToken, setCsrfToken] = useState("");
 const [eye , setEye] = useState(false);
+const navigate = useNavigate();
 async function handleLogin(e) {
   e.preventDefault();
 try {
@@ -59,8 +61,8 @@ setCsrfToken(csrfData.csrfToken);
 
 setStatus("success");
 setMessage(data.message);
-
-
+console.log("Login successful - navigating to Home");
+navigate("/Home", { replace: true });
 } catch  {
       console.error("Login request failed");
   setStatus("error");
@@ -131,6 +133,7 @@ setMessage(data.message);
             setCsrfToken(csrfData.csrfToken);
               setStatus("success");
                 setMessage(data.message);
+                navigate("/Home", { replace: true });
               } catch {
                 setStatus("error");
                 setMessage("Google login failed. Please try again later");

@@ -399,9 +399,36 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 };
 
+
+const getMe = async (req ,  res) => {
+  try {
+    const userId = req.user.userId;
+    const result = await pool.query("SELECT full_name FROM users WHERE id = $1",[userId]);
+    if (result.rows.length === 0) {
+  return res.status(404).json({
+    status: "error",
+    message: "User not found"
+  });
+}
+
+return res.status(200).json({
+  status:"success",
+  user: result.rows[0],
+})
+
+  } catch (error) {
+        console.error("Get current user error:", error.message);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
+    })
+  }
+}
 module.exports = {
   register,
   login,
   googleLogin,
   googleRegister,
+  getMe
 };

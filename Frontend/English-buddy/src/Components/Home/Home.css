@@ -1,0 +1,125 @@
+
+
+
+.logo-mobile{
+width: 200px;
+object-fit: cover;
+margin-left: 20px;
+margin-top: 20px;
+margin-bottom: 10px;
+}
+
+.home-title{
+    font-size: 20px;
+    margin-left: 20px;
+}
+.cheering-para{
+color: rgba(79, 6, 148, 0.678);
+margin-left: 20px;
+}
+
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 200px);
+    gap: 15px;
+    justify-content: center;
+    padding-top: 30px;
+    margin-left: 50px;
+    margin-right: 30px;
+}
+
+.Home{
+    background-color: whitesmoke;
+    height: 100vh;
+}
+.level{
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+       width: 180px;
+    height: 100px;
+}
+.time{
+        border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    width: 180px;
+    height: 100px;
+}
+
+.streak{
+        border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    width: 180px;
+    height: 100px;
+}
+
+.goal{
+        border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    width: 180px;
+    height: 100px;
+}
+
+.info-cards p {
+    text-align: center;
+}
+
+.level-heading{
+    color: rgba(79, 6, 148, 0.678);
+}
+
+.cefr-level{
+    font-size: 20px;
+    font-weight: 900;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.continue-card{
+margin: 25px auto;
+}
+.continue-learning{
+            border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    width: 400px;
+    height: 200px;
+}
+
+.continue{
+        font-size: 20px;
+    font-weight: 900;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 10px;
+    margin-left: 5px;
+}
+.info{
+    color: rgba(79, 6, 148, 0.678);
+
+}
+.level-cefr{
+        font-size: 15px;
+    font-weight: 900;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 10px;
+    margin-left: 5px;
+}
+
+.module{
+    color: rgba(79, 6, 148, 0.678);
+}
+
+.lesson{
+            font-size: 15px;
+    font-weight: 900;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 10px;
+    margin-left: 5px;
+}
+
+.continue-btn{
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .Home{
+    margin-left: 250px;
+}
+}

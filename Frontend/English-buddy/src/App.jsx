@@ -1,19 +1,91 @@
 
 import './App.css'
+
 import Register from './Components/Login/Register'
 import Login from './Components/Login/Login'
-import { BrowserRouter, Routes, Route } from "react-router";
-function App() {
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation
+} from "react-router";
 
+import { AnimatePresence } from "motion/react";
+import { useState, useEffect } from 'react';
+
+import Home from './Components/Home/Home'
+import Protect from './Components/Protected Routes/protected'
+import Motion from './Components/motion/motion'
+
+import { ThemeContext } from "../context/ThemeContext";
+
+
+function AnimatedRoutes() {
+
+  const location = useLocation();
+
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("dark", isDarkMode);
+  }, [isDarkMode]);
+
+  return (
+
+    <ThemeContext.Provider value={{ isDarkMode, setIsDarkMode }}>
+
+      <AnimatePresence mode="wait">
+
+        <Routes
+          location={location}
+          key={location.pathname}
+        >
+
+          <Route path="/" element={
+            <Motion>
+              <Login />
+            </Motion>
+          } />
+
+          <Route path="/login" element={
+            <Motion>
+              <Login />
+            </Motion>
+          } />
+
+          <Route path="/Register" element={
+            <Motion>
+              <Register />
+            </Motion>
+          } />
+
+          <Route element={<Protect />}>
+
+            <Route path="/Home" element={
+              <Motion>
+                <Home />
+              </Motion>
+            } />
+
+          </Route>
+
+        </Routes>
+
+      </AnimatePresence>
+
+    </ThemeContext.Provider>
+  );
+}
+
+
+function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-      </Routes>
+      <AnimatedRoutes />
     </BrowserRouter>
-  )
+  );
+
 }
 
 export default App

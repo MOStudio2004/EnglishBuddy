@@ -16,7 +16,7 @@ import { useState, useEffect } from 'react';
 import Home from './Components/Home/Home'
 import Protect from './Components/Protected Routes/protected'
 import Motion from './Components/motion/motion'
-
+import Settings from './Components/Settings/Settings';
 import { ThemeContext } from "../context/ThemeContext";
 
 
@@ -66,7 +66,13 @@ function AnimatedRoutes() {
                 <Home />
               </Motion>
             } />
+           
 
+           <Route path="/Settings" element={
+            <Motion>
+              <Settings />
+            </Motion>
+           }/>
           </Route>
 
         </Routes>

@@ -35,7 +35,7 @@ function Home() {
        </aside>
 <main className="Home">
     <img className="logo-mobile" src={Logo} alt="logo" />
-    <h1 className="home-title">Welcome Back, {user.full_name}</h1>
+    <h1 className="home-title">Welcome Back, {user.full_name}!</h1>
     <p className="cheering-para">Keep going! you're doing great.</p>
 
     <div className="info-cards">
@@ -67,6 +67,50 @@ function Home() {
             <button className="continue-btn" type="button">Continue Learning</button>
         </div>
     </div>
+
+<section className="daily-practice">
+
+  <div className="practice-header">
+    <h2 className="quick-title">⚡ Daily Practice</h2>
+    <a href="/practice">See all →</a>
+  </div>
+
+  <div className="quick-access">
+
+    <div className="practice-card">
+      <div className="practice-icon speaking-icon">🎙️</div>
+
+      <div className="practice-info">
+        <h3>Speaking Practice</h3>
+        <p>Improve your pronunciation and fluency with AI.</p>
+        <button>Start Practice →</button>
+      </div>
+    </div>
+
+    <div className="practice-card">
+      <div className="practice-icon vocabulary-icon">📖</div>
+
+      <div className="practice-info">
+        <h3>Vocabulary Review</h3>
+        <p>Learn and review new words with smart drills.</p>
+        <button>Start Review →</button>
+      </div>
+    </div>
+
+    <div className="practice-card">
+      <div className="practice-icon writing-icon">✍️</div>
+
+      <div className="practice-info">
+        <h3>AI Writing Assistant</h3>
+        <p>Get help with your writing and improve your skills.</p>
+        <button>Start Writing →</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
 </main>
       <div className="Nav-bar-mobile">
 

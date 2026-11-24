@@ -4,10 +4,29 @@ import { ThemeContext } from "../../../context/ThemeContext";
 import "./Home.css";
 import Logo from "../../assets/home-logo.png";
 import LogoTwo from "../../assets/home-logo-white.png";
+import { useNavigate } from "react-router";
+
 function Home() {
   const { user } = useOutletContext();
   const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
+  const navigate = useNavigate();
 
+async function handleLogout (){
+ try{
+
+const response = await fetch("http://localhost:5000/api/auth/logout" , {
+  method:"POST",
+  credentials: "include",
+});
+  if (!response.ok) {
+      throw new Error("Error while logging out");
+    }
+        navigate("/", { replace: true });
+
+ } catch (error) {
+    console.error(error);
+  }
+}
   return (
     <>
       <aside className="side-bar home-sidebar">
@@ -32,6 +51,11 @@ function Home() {
         <img className="logo-mobile" src={Logo} alt="EnglishBuddy" />
         <h1 className="home-title">Welcome Back, {user.full_name}!</h1>
         <p className="cheering-para">Keep going! you're doing great.</p>
+        <div className="log-out-container">
+          <button onClick={handleLogout} className="log-out-btn">
+          Log Out
+        </button>
+        </div>
         <div className="info-cards">
           <div className="level"><i className="fa-solid fa-trophy stat-icon" aria-hidden="true" /><div><p className="level-heading">Level</p><p className="cefr-level">B2</p></div></div>
           <div className="streak"><i className="fa-solid fa-fire stat-icon" aria-hidden="true" /><div><p className="level-heading">Streak</p><p className="cefr-level">7 Days</p></div></div>

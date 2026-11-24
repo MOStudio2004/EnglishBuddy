@@ -14,8 +14,11 @@ const {
   login,
   googleLogin,
   googleRegister,
-  getMe
+  getMe,
+  logOut,
+  changePassword
 } = require("../controllers/auth.controller");
+const csrfMiddleware = require("../middleware/csrf.middleware");
 
 //Reg
 
@@ -39,6 +42,20 @@ router.post("/login", originMiddleware, login);
 //Me
 
 router.get("/me", originMiddleware, authMiddleware, getMe);
+
+
+//change password
+
+
+router.post("/changePassword" , originMiddleware , authMiddleware , csrfMiddleware ,changePassword)
+
+
+
+
+//logout 
+
+router.post("/logout" , originMiddleware , authMiddleware , logOut);
+
 
 router.get("/csrf-token", authMiddleware, (req, res) => {
     if (req.authType !== "cookie") {

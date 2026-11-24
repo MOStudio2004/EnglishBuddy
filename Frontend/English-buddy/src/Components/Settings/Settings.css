@@ -63,7 +63,7 @@
 
 .account-section-link:hover {
   background-color:  #2b1288;
-  color: black;
+  color: rgb(255, 255, 255);
   
 }
 
@@ -176,3 +176,5 @@ body.dark .settings-page{
   min-height: 100vh;
   box-sizing: border-box;
 }
+
+

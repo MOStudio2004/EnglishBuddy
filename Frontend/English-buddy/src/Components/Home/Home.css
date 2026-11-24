@@ -352,6 +352,31 @@
   background: #7b1cf3;
 }
 
+
+.log-out-container{
+  display:flex ;
+  justify-content: flex-end;
+  align-items: center;
+
+}
+
+.log-out-btn{
+  border: none;
+  position: absolute;
+  top: 25px;
+  right: 10px;
+  background-color: #3e1d92;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.log-out-btn:hover{
+  background-color: #0e0429;
+}
+
+
 @media (min-width: 768px) {
   .Home {
     margin-left: 220px;
@@ -696,3 +721,5 @@ body.dark .progress-note {
   background-color: #533b8e;
   border: #533b8e;
 }
+
+

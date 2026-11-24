@@ -137,6 +137,16 @@ font-family: Arial, Helvetica, sans-serif;
     color: #454568;
 }
 
+
+body.dark .input-box input::placeholder {
+    color: #ffffff;
+}
+
+body.dark .input-box{
+    color: white;
+}
+
+
 .input-box svg {
     flex-shrink: 0;
 }
@@ -147,7 +157,7 @@ font-family: Arial, Helvetica, sans-serif;
 }
 
 .input-box input:focus{
-border: 1px solid #2c0964;
+border: 1px solid #7926ff;
 }
 .terms {
     display: flex;

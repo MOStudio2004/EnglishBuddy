@@ -400,35 +400,155 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 };
 
 
-const getMe = async (req ,  res) => {
+
+const getMe = async (req, res) => {
   try {
     const userId = req.user.userId;
-    const result = await pool.query("SELECT full_name FROM users WHERE id = $1",[userId]);
-    if (result.rows.length === 0) {
-  return res.status(404).json({
-    status: "error",
-    message: "User not found"
-  });
-}
 
-return res.status(200).json({
-  status:"success",
-  user: result.rows[0],
-})
+    const result = await pool.query(
+      `SELECT
+        full_name,
+        email,
+        google_sub IS NOT NULL AS is_google_account,
+        password_hash IS NOT NULL AS has_password
+       FROM users
+       WHERE id = $1`,
+      [userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json({
+      status: "success",
+      user: result.rows[0]
+    });
 
   } catch (error) {
-        console.error("Get current user error:", error.message);
+    console.error("Get current user error:", error.message);
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error"
+    });
+  }
+};
+
+
+const logOut = async (req,res) => {
+  res.clearCookie("token",{
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite:"lax",
+    path:"/",
+  });
+
+  return res.status(200).json({
+    status:"success",
+    message:"Logout successful",
+  });
+};
+
+
+const changePassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword, confirmPassword } =
+      req.body || {};
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      return res.status(400).json({
+        status: "error",
+        message: "All fields are required",
+      });
+    }
+
+    if (newPassword !== confirmPassword) {
+      return res.status(400).json({
+        status: "error",
+        message: "New password and confirmation do not match",
+      });
+    }
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if (!passwordRegex.test(newPassword)) {
+      return res.status(400).json({
+        status: "error",
+        message: "Password does not meet security requirements",
+      });
+    }
+
+    const userId = req.user.userId;
+
+    const result = await pool.query(
+      `SELECT password_hash
+       FROM users
+       WHERE id = $1`,
+      [userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found",
+      });
+    }
+
+    const user = result.rows[0];
+
+    if (!user.password_hash) {
+      return res.status(400).json({
+        status: "error",
+        message: "This account does not have a password",
+      });
+    }
+
+    const isCurrentPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password_hash
+    );
+
+    if (!isCurrentPasswordValid) {
+      return res.status(401).json({
+        status: "error",
+        message: "Current password is incorrect",
+      });
+    }
+
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
+
+    await pool.query(
+      `UPDATE users
+       SET password_hash = $1
+       WHERE id = $2`,
+      [newPasswordHash, userId]
+    );
+
+    return res.status(200).json({
+      status: "success",
+      message: "Password changed successfully",
+    });
+
+  } catch (error) {
+    console.error("Change password error:", error.message);
 
     return res.status(500).json({
       status: "error",
       message: "Internal server error",
-    })
+    });
   }
-}
+};
+
 module.exports = {
   register,
   login,
   googleLogin,
   googleRegister,
-  getMe
+  getMe,
+  logOut,
+  changePassword
 };

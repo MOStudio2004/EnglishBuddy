@@ -2,8 +2,6 @@ import { Link } from "react-router";
 import {
   UserRound,
   KeyRound,
-  LockKeyhole,
-  Ban,
   CircleHelp,
   FileText,
   ShieldCheck,
@@ -52,21 +50,16 @@ function Settings() {
 
       <section className="account-section">
         <p className="account-eyebrow">Account</p>
-        <Link className="account-section-link">
+        <Link to="/personal-information" className="account-section-link">
           <UserRound className="icon" />
           Personal information{" "}
         </Link>
-        <p className="info-ex">Name,email,phone,birthday</p>
-        <Link className="account-section-link">
+        <p className="info-ex">Name,email</p>
+        <Link to="/Change-password" className="account-section-link">
           <KeyRound className="icon" />
           Change password{" "}
         </Link>
         <p className="info-ex">Keep your account secure</p>
-        <Link className="account-section-link">
-          <LockKeyhole className="icon" />
-          Privacy and security{" "}
-        </Link>
-        <p className="info-ex">Manage your privacy settings</p>
       </section>
 <section className="account-section-theme">
   <div className="theme-toggle-settings">
@@ -83,14 +76,7 @@ function Settings() {
     </button>
   </div>
   </section>
-      <section className="account-section">
-        <p className="account-eyebrow">Prefrences</p>
-        <Link className="account-section-link">
-          <Ban className="icon" />
-          Blocked accounts
-        </Link>
-        <p className="info-ex">Manage blocked users</p>
-      </section>
+
 
       <section className="account-section">
         <p className="account-eyebrow">About</p>
@@ -110,6 +96,7 @@ function Settings() {
         </Link>
         <p className="info-ex">How we protect your data</p>
       </section>
+
 
       <nav
         className="nav-bar notifications-mobile-nav"

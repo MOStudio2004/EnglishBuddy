@@ -17,6 +17,8 @@ import Home from './Components/Home/Home'
 import Protect from './Components/Protected Routes/protected'
 import Motion from './Components/motion/motion'
 import Settings from './Components/Settings/Settings';
+import Personal from './Components/Settings/personalInfo'
+import PasswordChange from "./Components/Settings/passwordChange"
 import { ThemeContext } from "../context/ThemeContext";
 
 
@@ -73,7 +75,20 @@ function AnimatedRoutes() {
               <Settings />
             </Motion>
            }/>
+
+           <Route path='/personal-information' element={
+            <Motion>
+              <Personal />
+            </Motion>
+           }/>
+            <Route path='/Change-password' element={
+            <Motion>
+              <PasswordChange />
+            </Motion>
+           }/>
           </Route>
+
+           
 
         </Routes>
 

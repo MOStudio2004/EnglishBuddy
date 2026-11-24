@@ -12,7 +12,7 @@
 
 
 .Reg-box{
-    background-color: whitesmoke;
+    background-color: var(--app-bg);
     width: 100%;
     height: auto;
     min-height: 600px;
@@ -42,7 +42,7 @@ font-family: Arial, Helvetica, sans-serif;
 }
 
 .reg-box-para{
-    color: rgb(80, 70, 70);
+    color: var(--text-secondary);
 }
 
 .google-btn {
@@ -55,8 +55,8 @@ font-family: Arial, Helvetica, sans-serif;
     max-width: 600px;
     
     height: 40px;
-    background-color: white;
-    border: 1px solid #ddd;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 5px;
 
     font-size: 14px;
@@ -68,7 +68,7 @@ font-family: Arial, Helvetica, sans-serif;
 
 
 .google-btn:hover{
-    background-color: rgba(10, 133, 182, 0.301);
+    background-color: #E5F5EF;
 }
 .google-img {
     width: 17px;
@@ -92,11 +92,11 @@ font-family: Arial, Helvetica, sans-serif;
     content: "";
     flex: 1;
     height: 1px;
-    background-color: #d5c7ef;
+    background-color: var(--border);
 }
 
 .email-divider span {
-    color: #4010b6;
+    color: var(--text-secondary);
     font-size: 14px;
     white-space: nowrap;
     font-weight: bold;
@@ -110,10 +110,10 @@ font-family: Arial, Helvetica, sans-serif;
 
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #d5c7ef;
+    border: 1px solid var(--border);
     border-radius: 12px;
     margin-bottom: 12px;
-    color: #454568;
+    color: var(--text-secondary);
 }
 
 .eye-btn{
@@ -128,13 +128,13 @@ font-family: Arial, Helvetica, sans-serif;
     outline: none;
     background: transparent;
     font-size: 15px;
-    color: #161633;
+    color: var(--text-primary);
     padding: 10px;
     border-radius: 10px;
 }
 
 .input-box input::placeholder {
-    color: #454568;
+    color: var(--text-secondary);
 }
 
 
@@ -157,7 +157,7 @@ body.dark .input-box{
 }
 
 .input-box input:focus{
-border: 1px solid #7926ff;
+border: 1px solid #147A59;
 }
 .terms {
     display: flex;
@@ -171,14 +171,14 @@ border: 1px solid #7926ff;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
-    border: 2px solid #5b21b6;
+    border: 2px solid #147A59;
     border-radius: 6px;
     cursor: pointer;
     margin-left: 11px;
 }
 
 .check-box:checked {
-    background-color: #5b21b6;
+    background-color: #147A59;
 }
 
 
@@ -194,21 +194,21 @@ border: 1px solid #7926ff;
 
 .terms-agree {
     font-size: 14px;
-    color: #161633;
+    color: var(--text-primary);
     line-height: 1.5;
     cursor: pointer;
     align-self: center;
 }
 
 .terms-link {
-    color: #2c0964;
+    color: #147A59;
     text-decoration: underline;
     font-weight: 600;
     
 }
 
 .terms-link:visited{
-    color: #2c0964;;
+    color: #147A59;;
 }
 
 .create-btn{
@@ -220,7 +220,7 @@ border: 1px solid #7926ff;
     border: none;
     border-radius: 14px;
 
-    background: linear-gradient(110deg, #9B4DFA 0%, #6D28D9 50%, #4C1DCD 100%);
+    background: #5EF0B8;
 
     color: white;
     font-size: 18px;
@@ -229,7 +229,7 @@ border: 1px solid #7926ff;
 }
 
 .create-btn:hover{
-       background: linear-gradient(110deg, #6429ac 0%, #413357 50%, #11023a 100%);
+       background: #43D99F;
 
 }
 
@@ -255,7 +255,7 @@ border: 1px solid #7926ff;
     object-fit: cover;
 }
     .Reg-box{
-    background-color: rgb(241, 237, 237);
+    background-color: var(--surface);
     width: 100%;
     max-width: 600px;
     height: auto;
@@ -270,9 +270,11 @@ border: 1px solid #7926ff;
 }
 
 .success{
-    color: green;
+    color: #147A59;
 }
 
 .error{
-    color: red;
+    color: #B42338;
 }
+body.dark .terms-link,
+body.dark .terms-link:visited { color: #5EF0B8; }

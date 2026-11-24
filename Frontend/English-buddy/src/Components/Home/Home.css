@@ -11,7 +11,7 @@
   margin-left: 20px;
 }
 .cheering-para {
-  color: rgba(79, 6, 148, 0.678);
+  color: var(--text-secondary);
   margin-left: 20px;
 }
 
@@ -28,12 +28,12 @@
   width: 100%;
   height: 100px;
   border-radius: 10px;
-  background-color: white;
+  background-color: var(--surface);
   box-sizing: border-box;
 }
 
 .Home {
-  background-color: whitesmoke;
+  background-color: var(--app-bg);
   height: auto;
   min-height: 100dvh;
   padding-bottom: calc(100px + env(safe-area-inset-bottom));
@@ -45,7 +45,7 @@
 }
 
 .level-heading {
-  color: rgba(79, 6, 148, 0.678);
+  color: var(--text-secondary);
 }
 
 .cefr-level {
@@ -60,7 +60,7 @@
   width: 100%;
   max-width: 400px;
   height: 300px;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 10px;
   margin: 0 auto 40px;
   box-sizing: border-box;
@@ -81,7 +81,7 @@
   margin-bottom: 40px;
 }
 .info {
-  color: rgba(79, 6, 148, 0.678);
+  color: var(--text-secondary);
   margin-left: 10px;
   position: relative;
   top: -10px;
@@ -97,7 +97,7 @@
 }
 
 .module {
-  color: rgba(79, 6, 148, 0.678);
+  color: var(--text-secondary);
   position: relative;
   top: -10px;
 }
@@ -114,8 +114,8 @@
 
 .continue-btn {
   border: none;
-  background-color: rgb(97, 26, 163);
-  color: white;
+  background-color: #147A59;
+  color: var(--text-primary);
   border-radius: 10px;
   height: 40px;
   cursor: pointer;
@@ -127,7 +127,7 @@
 }
 
 .continue-btn:hover {
-  background-color: rgb(27, 7, 46);
+  background-color: #43D99F;
 }
 .level-cefr,
 .continue,
@@ -154,7 +154,7 @@
 }
 
 .practice-header a {
-  color: #7c3aed;
+  color: #147A59;
   font-size: 13px;
   text-decoration: none;
 }
@@ -174,8 +174,8 @@
   align-items: center;
   gap: 15px;
 
-  background-color: white;
-  border: 1px solid #ede9fe;
+  background-color: var(--surface);
+  border: 1px solid #E5F5EF;
   border-radius: 12px;
 
   padding: 15px;
@@ -197,15 +197,15 @@
 }
 
 .speaking-icon {
-  background-color: #ede9fe;
+  background-color: #E5F5EF;
 }
 
 .vocabulary-icon {
-  background-color: #f3e8ff;
+  background-color: #E5F5EF;
 }
 
 .writing-icon {
-  background-color: #dcfce7;
+  background-color: #E5F5EF;
 }
 
 /* Card Text */
@@ -218,12 +218,12 @@
 .practice-info h3 {
   font-size: 15px;
   margin: 0 0 5px;
-  color: #0b1437;
+  color: var(--text-primary);
 }
 
 .practice-info p {
   font-size: 12px;
-  color: #555;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -234,18 +234,18 @@
   margin-top: 12px;
   padding: 8px 15px;
 
-  background-color: white;
-  color: #7c3aed;
+  background-color: var(--surface);
+  color: #147A59;
 
-  border: 1px solid #7c3aed;
+  border: 1px solid #147A59;
   border-radius: 10px;
 
   cursor: pointer;
 }
 
 .practice-info button:hover {
-  background-color: #7c3aed;
-  color: white;
+  background-color: #147A59;
+  color: var(--text-primary);
 }
 
 @media (min-width: 768px) {
@@ -275,15 +275,15 @@
   display: none;
 }
 .quick-title i {
-  color: #7b1cf3;
+  color: #147A59;
   margin-right: 8px;
 }
 .speaking-icon,
 .vocabulary-icon {
-  color: #7b1cf3;
+  color: #147A59;
 }
 .writing-icon {
-  color: #00a66a;
+  color: #147A59;
 }
 .learning-progress {
   display: none;
@@ -295,33 +295,33 @@
 .learning-progress > div {
   flex: 1;
   height: 9px;
-  background: #e9def6;
+  background: var(--border);
   border-radius: 10px;
 }
 .learning-progress > div span {
   display: block;
   width: 65%;
   height: 100%;
-  background: #7b1cf3;
+  background: #5EF0B8;
   border-radius: inherit;
 }
 .skills-section {
   padding: 0 20px 20px;
-  color: #111337;
+  color: var(--text-primary);
 }
 .skills-section > h2 {
   margin: 0 0 15px;
   font-size: 20px;
 }
 .skills-section > h2 i {
-  color: #7b1cf3;
+  color: #147A59;
   margin-right: 8px;
 }
 .skills-card {
   padding: 16px;
-  border: 1px solid #e9e1f7;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .skill-row {
   display: grid;
@@ -334,7 +334,7 @@
   margin-top: 16px;
 }
 .skill-row > i {
-  color: #533b8e;
+  color: var(--text-secondary);
 }
 .skill-row strong {
   text-align: right;
@@ -343,13 +343,13 @@
   height: 10px;
   overflow: hidden;
   border-radius: 10px;
-  background: #e9dff6;
+  background: var(--border);
 }
 .skill-track span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #7b1cf3;
+  background: #5EF0B8;
 }
 
 
@@ -365,15 +365,16 @@
   position: absolute;
   top: 25px;
   right: 10px;
-  background-color: #3e1d92;
-  color: white;
+  background-color: #147A59;
+  color: var(--text-primary);
   padding: 10px;
   border-radius: 10px;
   cursor: pointer;
+  color: white;
 }
 
 .log-out-btn:hover{
-  background-color: #0e0429;
+  background-color: #43D99F;
 }
 
 
@@ -381,8 +382,8 @@
   .Home {
     margin-left: 220px;
     padding: 28px 28px 36px;
-    background: #faf8fc;
-    color: #101334;
+    background: var(--app-bg);
+    color: var(--text-primary);
   }
   .logo-mobile {
     display: none;
@@ -395,7 +396,7 @@
   }
   .cheering-para {
     margin: 8px 0 22px;
-    color: #39216e;
+    color: var(--text-secondary);
   }
   .info-cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -408,7 +409,7 @@
     gap: 12px;
     height: 98px;
     padding: 12px;
-    border: 1px solid #e9e1f7;
+    border: 1px solid var(--border);
     box-shadow: 0 2px 6px #35205a0a;
   }
   .Home .stat-icon {
@@ -418,20 +419,20 @@
     width: 46px;
     height: 46px;
     border-radius: 12px;
-    background: #f0e4fc;
-    color: #7b1cf3;
+    background: #E5F5EF;
+    color: #147A59;
     font-size: 23px;
   }
   .streak .stat-icon {
-    color: #f08013;
-    background: #fff0e4;
+    color: #9A5B12;
+    background: #FFF3DF;
   }
   .info-cards p {
     text-align: left;
     margin: 3px 0;
   }
   .level-heading {
-    color: #29155c;
+    color: var(--text-secondary);
     font-size: 14px;
   }
   .cefr-level {
@@ -453,8 +454,8 @@
     height: 200px;
     margin: 0;
     padding: 18px 20px;
-    background: #f3ecfc;
-    border: 1px solid #ede4fa;
+    background: var(--surface);
+    border: 1px solid var(--border);
   }
   .continue,
   .info,
@@ -476,8 +477,8 @@
     height: 32px;
     margin-right: 12px;
     border-radius: 50%;
-    background: #7b1cf3;
-    color: white;
+    background: #5EF0B8;
+    color: var(--text-primary);
     font-size: 13px;
   }
   .level-badge {
@@ -488,8 +489,8 @@
     height: 74px;
     margin-right: 20px;
     border-radius: 15px;
-    background: #7b1cf3;
-    color: #fff;
+    background: #5EF0B8;
+    color: #20242C;
     font:
       700 28px Arial,
       sans-serif;
@@ -497,7 +498,7 @@
   .info,
   .module {
     font-size: 14px;
-    color: #39216e;
+    color: var(--text-secondary);
   }
   .level-cefr {
     margin: 3px 0 10px;
@@ -520,14 +521,14 @@
     bottom: 30px;
     width: auto;
     padding: 0 20px;
-    background: #7b1cf3;
+    background: #5EF0B8;
   }
   .learning-tip {
     position: relative;
     display: block;
     padding: 25px 20px;
     border-radius: 12px;
-    background: #efe5fb;
+    background: var(--surface);
     overflow: hidden;
   }
   .learning-tip h2 {
@@ -535,7 +536,7 @@
     font-size: 16px;
   }
   .learning-tip h2 i {
-    color: #7b1cf3;
+    color: #147A59;
     margin-right: 8px;
   }
   .learning-tip p {
@@ -548,7 +549,7 @@
     position: absolute;
     right: 15px;
     bottom: 25px;
-    color: #8a2dff;
+    color: #147A59;
     font-size: 42px;
   }
   .daily-practice {
@@ -570,7 +571,7 @@
     font-size: 15px;
   }
   .practice-info p {
-    color: #241355;
+    color: var(--text-primary);
     font-size: 13px;
   }
   .skills-section {
@@ -592,7 +593,7 @@
     display: block;
     padding: 24px 20px;
     border-radius: 12px;
-    background: #efe5fb;
+    background: var(--surface);
   }
   .progress-note h2 {
     margin: 14px 0 8px;
@@ -635,17 +636,17 @@
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: #f0e4fc;
-    color: #7b1cf3;
+    background: #E5F5EF;
+    color: #147A59;
     font-size: 20px;
   }
   .Home .streak .stat-icon {
-    color: #f08013;
-    background: #fff0e4;
+    color: #9A5B12;
+    background: #FFF3DF;
   }
   .Home .goal .stat-icon {
-    color: #f04467;
-    background: #fde9ee;
+    color: #B73C52;
+    background: #FCECEF;
   }
   .Home .info-cards p {
     text-align: left;
@@ -659,67 +660,73 @@
 /* Dark mode rules */
 
 body.dark .Home {
-  background: #090118;
+  background: var(--app-bg);
   color: #ffffff;
 }
 
 body.dark .cheering-para {
-  color: #742f8f;
+  color: var(--text-secondary);
 }
 
 body.dark .info-cards > div {
   width: 100%;
   height: 100px;
   border-radius: 10px;
-  background-color: rgb(39, 7, 58);
+  background-color: var(--surface);
   box-sizing: border-box;
-  border: #241355;
+  border: var(--text-primary);
 }
 
 body.dark .info-cards p {
-  color: white;
+  color: var(--text-primary);
 }
 
 body.dark .continue-learning {
-  background-color: #533b8e;
-  border: #533b8e;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 body.dark .learning-tip {
-  background-color: #533b8e;
-  border: #533b8e;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 body.dark .practice-card {
-  background-color: #533b8e;
-  border: #533b8e;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 body.dark .practice-card button {
-  background-color: rgb(97, 26, 163);
-  color: white;
+  background-color: #147A59;
+  color: var(--text-primary);
   border: none;
 }
 
 body.dark .practice-card button:hover {
-  background-color: rgb(30, 6, 53);
-  color: white;
+  background-color: #43D99F;
+  color: var(--text-primary);
   border: none;
 }
 
 body.dark .skills-section h2 {
-  color: white;
+  color: var(--text-primary);
 }
 
 body.dark .skills-card {
-  background-color: #533b8e;
-  border: #533b8e;
-  color: white;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
 body.dark .progress-note {
-  background-color: #533b8e;
-  border: #533b8e;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
 
+
+body.dark .practice-header a,
+body.dark .quick-title i,
+body.dark .skills-section > h2 i,
+body.dark .learning-tip h2 i,
+body.dark .tip-icon { color: #5EF0B8; }

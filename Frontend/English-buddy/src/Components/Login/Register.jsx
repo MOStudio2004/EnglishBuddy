@@ -5,6 +5,8 @@ import { Link } from "react-router";
 import { GoogleLogin } from "@react-oauth/google";
 import { useState } from "react";
 import googleLogo from "../../assets/google-color.svg"
+import Logo from "../../assets/LOGO.png";
+
 function Register() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [fullName , setFullName] = useState("");
@@ -70,7 +72,7 @@ setMessage(data.message);
         </div>
         <div className="Reg-box">
           <h2 className="reg-box-title">
-            
+            <img className="title-image" src={Logo} alt="english buddy logo" />
             EnglishBuddy
           </h2>
           <h1 className="sub-head-reg">Create Your Account</h1>

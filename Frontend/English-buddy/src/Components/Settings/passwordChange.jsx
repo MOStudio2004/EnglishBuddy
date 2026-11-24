@@ -14,6 +14,7 @@ function Password() {
   const [currentPassword, setCurrentPassword] = useState("");
 
   const [eye, setEye] = useState(false);
+   const [eyeCurr, setEyeCurr] = useState(false);
   const [eyeConf, setEyeConf] = useState(false);
   const [isGoogleAccount, setIsGoogleAccount] = useState(null);
   const [isLoadingAccount, setIsLoadingAccount] = useState(true);
@@ -200,15 +201,15 @@ function Password() {
                 disabled={isLoadingAccount || isGoogleAccount !== false}
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                type={eyeConf ? "text" : "password"}
+                type={eyeCurr ? "text" : "password"}
                 placeholder="Current Password"
               />
               <button
                 type="button"
                 className="eye-btn"
-                onClick={() => setEyeConf(!eyeConf)}
+                onClick={() => setEyeCurr(!eyeCurr)}
               >
-                {eyeConf ? <Eye size={22} /> : <EyeOff size={22} />}
+                {eyeCurr ? <Eye size={22} /> : <EyeOff size={22} />}
               </button>
             </div>
             <div className="input-box">

@@ -62,14 +62,14 @@
 }
 
 .account-section-link:hover {
-  background-color:  #2b1288;
-  color: rgb(255, 255, 255);
+  background-color:  #DDF8ED;
+  color: #20242C;
   
 }
 
 .hr-settings {
   border: none;
-  border-top: 1px solid black;
+  border-top: 1px solid var(--border);
   width: 100%;
   margin: 20px 0;
 }
@@ -86,11 +86,11 @@
     width: 100%;
     max-width: 30px;
     height: 30px;
-    background-color: rgb(224, 224, 224);
+    background-color: #E2E8F0;
     border-radius: 50%;
     padding: 5px;
     margin-left: 20px;
-    color: black;
+    color: var(--text-primary);
 }
 
 
@@ -101,7 +101,7 @@
 
     margin: 28px 16px 0;
 
-    color: #d7dff2;
+    color: #CBD5E1;
     font-weight: 700;
   }
 
@@ -121,7 +121,7 @@
 
 
   .dark-word-settings{
-    color: black;
+    color: var(--text-primary);
   }
 
   .toggle-circle-settings {
@@ -138,7 +138,7 @@
   }
 
   .toggle-btn-settings.on {
-    background-color: #75aef8;
+    background-color: #5EF0B8;
   }
 
   .toggle-btn-settings.on .toggle-circle-settings {
@@ -146,7 +146,7 @@
   }
 
   .toggle-btn:focus-visible {
-    outline: 3px solid #d7dff2;
+    outline: 3px solid #CBD5E1;
     outline-offset: 3px;
   }
 
@@ -167,7 +167,7 @@
 
 
 body.dark .settings-page{
-  background: #090118;
+  background: var(--app-bg);
   color: #ffffff;
 }
 

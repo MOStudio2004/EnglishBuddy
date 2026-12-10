@@ -32,7 +32,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
       <aside className="side-bar home-sidebar">
         <img className="sidebar-home-logo" src={isDarkMode ? LogoTwo : Logo} alt="EnglishBuddy" />
         <Link to="/" className="side-bar-link active"><i className="fa-solid fa-home" />Home</Link>
-        <Link to="/search" className="side-bar-link"><i className="fa-solid fa-book" />CEFR TEST</Link>
+        <Link to="/CEFR" className="side-bar-link"><i className="fa-solid fa-book" />CEFR TEST</Link>
         <Link to="reels" className="side-bar-link"><i className="fa-solid fa-spell-check" />Grammer Lessons</Link>
         <Link to="/chats" className="side-bar-link"><i className="fa-solid fa-microphone" />Speaking Practice</Link>
         <Link to="/notifications" className="side-bar-link"><i className="fa-solid  fa-headphones" />Listening Practice</Link>
@@ -48,7 +48,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
         </div>
       </aside>
       <main className="Home">
-        <img className="logo-mobile" src={Logo} alt="EnglishBuddy" />
+        <img className="logo-mobile" src={isDarkMode ? LogoTwo : Logo} alt="EnglishBuddy" />
         <h1 className="home-title">Welcome Back, {user.full_name}!</h1>
         <p className="cheering-para">Keep going! you're doing great.</p>
         <div className="log-out-container">
@@ -57,10 +57,11 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
         </button>
         </div>
         <div className="info-cards">
-          <div className="level"><i className="fa-solid fa-trophy stat-icon" aria-hidden="true" /><div><p className="level-heading">Level</p><p className="cefr-level">B2</p></div></div>
-          <div className="streak"><i className="fa-solid fa-fire stat-icon" aria-hidden="true" /><div><p className="level-heading">Streak</p><p className="cefr-level">7 Days</p></div></div>
-          <div className="goal"><i className="fa-solid fa-bullseye stat-icon" aria-hidden="true" /><div><p className="level-heading">Goal</p><p className="cefr-level">4/5 Hours</p></div></div>
-          <div className="time"><i className="fa-regular fa-clock stat-icon" aria-hidden="true" /><div><p className="level-heading">Total Time</p><p className="cefr-level">28 Hours</p></div></div>
+          <div className="level"><i className="fa-solid fa-trophy stat-icon" aria-hidden="true" /><div><p className="level-heading">Core</p><p className="cefr-level">B2</p></div></div>
+          <div className="streak"><i className="fa-solid fa-microphone stat-icon" aria-hidden="true" /><div><p className="level-heading">Speaking</p><p className="cefr-level">C1</p></div></div>
+                    <div className="time"><i className="fa-solid fa-pencil stat-icon" aria-hidden="true" /><div><p className="level-heading">Writing</p><p className="cefr-level">C2</p></div></div>
+
+          <div className="goal"><i className="fa-solid fa-bullseye stat-icon" aria-hidden="true" /><div><p className="level-heading">Goal</p><p className="cefr-level">C2</p></div></div>
         </div>
         <div className="learning-row">
           <div className="continue-card">
@@ -78,7 +79,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
             </div>
           </div>
           <aside className="learning-tip">
-            <h2><i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Your AI Learning Tip</h2>
+            <h2><i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" /> Learning Tip</h2>
             <p>Try focusing more on complex sentence structures. Practice using relative clauses and conditional sentences.</p>
             <i className="fa-regular fa-lightbulb tip-icon" aria-hidden="true" />
           </aside>
@@ -113,7 +114,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
       <div className="Nav-bar-mobile">
         <nav className="nav-bar" aria-label="Main navigation">
           <Link to="/Home" className="nav-link-mobile active" aria-label="Home"><i className="fa-solid fa-home" /></Link>
-          <Link to="/search" className="nav-link-mobile" aria-label="Search"><i className="fa-solid fa-search" /></Link>
+          <Link to="/CEFR" className="nav-link-mobile " aria-label="Search"><i className="fa-solid fa-book" /></Link>
           <Link to="/reels" className="nav-link-mobile" aria-label="Reels"><i className="fa-solid fa-video" /></Link>
           <Link to="/settings" className="nav-link-mobile" aria-label="Settings"><i className="fa-solid fa-gear" /></Link>
           <Link to="/tasks" className="nav-link-mobile" aria-label="Tasks"><i className="fa-solid fa-tasks" /></Link>

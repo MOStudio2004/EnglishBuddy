@@ -16,7 +16,8 @@ const {
   googleRegister,
   getMe,
   logOut,
-  changePassword
+  changePassword,
+   verifyEmailOTP
 } = require("../controllers/auth.controller");
 const csrfMiddleware = require("../middleware/csrf.middleware");
 
@@ -55,6 +56,11 @@ router.post("/changePassword" , originMiddleware , authMiddleware , csrfMiddlewa
 //logout 
 
 router.post("/logout" , originMiddleware , authMiddleware , logOut);
+
+// verify email
+
+router.post("/verify-email", originMiddleware, verifyEmailOTP);
+
 
 
 router.get("/csrf-token", authMiddleware, (req, res) => {

@@ -3,6 +3,8 @@ import './App.css'
 
 import Register from './Components/Login/Register'
 import Login from './Components/Login/Login'
+import Verify from './Components/OTP/verifyOtp'
+import CEFR from './Components/CEFR/CEFR'
 import {
   BrowserRouter,
   Routes,
@@ -20,7 +22,11 @@ import Settings from './Components/Settings/Settings';
 import Personal from './Components/Settings/personalInfo'
 import PasswordChange from "./Components/Settings/passwordChange"
 import { ThemeContext } from "../context/ThemeContext";
+import Core from "./Components/CEFR/core";
 
+import Speaking from "./Components/CEFR/speaking";
+
+import Writing from"./Components/CEFR/writing";
 
 function AnimatedRoutes() {
 
@@ -61,6 +67,12 @@ function AnimatedRoutes() {
             </Motion>
           } />
 
+          <Route path="/Verify-email" element={
+            <Motion>
+            <Verify />
+            </Motion>
+          } />
+
           <Route element={<Protect />}>
 
             <Route path="/Home" element={
@@ -86,6 +98,31 @@ function AnimatedRoutes() {
               <PasswordChange />
             </Motion>
            }/>
+             
+
+
+           <Route path='/CEFR' element={
+            <Motion>
+              <CEFR />
+            </Motion>
+           }/>
+            
+
+            <Route path='/CEFR/core-test' element={
+              <Motion>
+                <Core />
+              </Motion>
+            }/>
+            <Route path='/CEFR/speaking-test' element={
+              <Motion>
+                <Speaking />
+              </Motion>
+            }/>    
+            <Route path='/CEFR/writing-test' element={
+              <Motion>
+                <Writing />
+              </Motion>
+            }/>                       
           </Route>
 
            

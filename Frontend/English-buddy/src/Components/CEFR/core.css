@@ -1,0 +1,108 @@
+.info-page{
+min-height: 100vh;
+}
+
+body.dark .info-page{
+     background-color: #111318;
+}
+.cancel-btn{
+border: none;
+margin-top: 10px;
+margin-left: 20px;
+background-color: white;
+cursor: pointer;
+border-radius: 10px;
+padding: 10px;
+text-decoration: none;
+color: black;
+display: inline-block;
+}
+
+body.dark .cancel-btn{
+    background-color: #111318;
+}
+
+
+.cancel-btn:hover{
+ background-color: rgb(97, 175, 129);
+ border-radius: 10px;
+}
+
+.fa-x{
+    font-size: 20px;
+}
+
+body.dark .fa-x{
+    color: white;
+}
+
+.about{
+    text-align: center;
+    margin-bottom: 80px;
+    color:rgb(54, 114, 79); ;
+}
+
+.info-test{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.info-para{
+    font-size: 18px;
+    color: rgb(68, 145, 100);;
+}
+
+.list{
+  list-style: none;
+  counter-reset: my-counter;
+}
+
+.list li {
+  counter-increment: my-counter;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+}
+
+body.dark .list li {
+    color: white;
+}
+
+.list li::before {
+  content: counter(my-counter);
+  width: 28px;
+  height: 28px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.start-btn-info{
+text-decoration: none;
+display: inline-block;
+background-color: rgb(68, 145, 100);
+color: black;
+padding: 10px;
+width: 300px;
+text-align: center;
+border-radius:10px ;
+cursor: pointer;
+}
+
+.start-btn-info:hover{
+    background-color: rgb(12, 43, 25);
+    color: white;
+}

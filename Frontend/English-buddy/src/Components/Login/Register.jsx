@@ -6,7 +6,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useState } from "react";
 import googleLogo from "../../assets/google-color.svg"
 import Logo from "../../assets/LOGO.png";
-
+import { useNavigate } from "react-router";
 function Register() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [fullName , setFullName] = useState("");
@@ -18,6 +18,7 @@ function Register() {
   const [eye , setEye] = useState(false);
   const [eyeConf , setEyeConf] = useState(false);
   const [csrfToken, setCsrfToken] = useState("");
+  const navigate = useNavigate();
   async function handleRegister(e) {
     e.preventDefault();
 
@@ -57,6 +58,13 @@ function Register() {
 
 setStatus("success");
 setMessage(data.message);
+navigate("/Verify-email", {
+  replace: true,
+  state: {
+    userId: data.user.id,
+    email: data.user.email,
+  },
+});
 
     }catch(error){
     console.error("Network error:", error);

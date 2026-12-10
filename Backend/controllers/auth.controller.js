@@ -2,7 +2,10 @@ const pool = require("../config/db");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken")
 const { OAuth2Client } = require("google-auth-library");
-
+const {
+  createOTP,
+  verifyRegistrationOTP
+} = require("../Services/otp.service");
 //cREATE GOOGLE CLIENT
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -86,11 +89,22 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       [cleanName, cleanEmail, passwordHash],
     );
 
-    return res.status(201).json({
-      status: "success",
-      message: "Account Created Succesfully",
-      user: newUser.rows[0],
-    });
+await createOTP(
+  newUser.rows[0].id,
+  newUser.rows[0].email
+);
+
+return res.status(201).json({
+  status: "success",
+  message: "Account created. Please verify your email.",
+  requiresVerification: true,
+  user: {
+    id: newUser.rows[0].id,
+    email: newUser.rows[0].email,
+  },
+});
+
+
   } catch (error) {
     if (error.code === "23505") {
       return res.status(409).json({
@@ -109,6 +123,116 @@ return res.status(500).json({
 
   
 };
+
+
+
+
+const verifyEmailOTP = async (req ,res) => {
+  const {userId , otp } = req.body || {};
+
+
+  //validate input
+
+  if(typeof userId !== "string" || typeof otp !== "string"){
+        return res.status(400).json({
+      status: "error",
+      message: "User ID and OTP are required",
+    });
+  }
+
+
+    if (!/^\d{6}$/.test(otp)) {
+    return res.status(400).json({
+      status: "error",
+      message: "OTP must be 6 digits",
+    });
+  }
+
+
+  try {
+    // validate otp
+await verifyRegistrationOTP(userId, otp);
+
+// get user
+    const result  = await pool.query(`
+      SELECT id, full_name , email
+      FROM users
+      WHERE id = $1 AND email_verified = true
+      `, [userId]);
+
+          if (result.rows.length === 0) {
+      return res.status(404).json({
+        status: "error",
+        message: "User not found",
+      });
+    }
+
+        const user = result.rows[0];
+
+        //jwt
+
+        const token = jwt.sign(
+          {userId:user.id},
+          process.env.JWT_SECRET,
+          {expiresIn:"7d"}
+        );
+
+
+        //store jwt in cookie
+
+        res.cookie("token" , token , {
+          httpOnly:true,
+          secure:process.env.NODE_ENV === "production",
+          sameSite:"lax",
+          maxAge: 7 * 24 * 60 * 60 * 1000,
+
+        });
+
+
+            return res.status(200).json({
+      status: "success",
+      message: "Email verified successfully",
+      user: {
+        id: user.id,
+        fullName: user.full_name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+        console.error("Email verification error:", error.message);
+
+
+            const errors = [
+      "No active OTP found",
+      "OTP has expired",
+      "Maximum OTP attempts exceeded",
+      "Invalid OTP",
+    ];
+
+    if (errors.includes(error.message)) {
+      return res.status(400).json({
+        status: "error",
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      status: "error",
+      message: "Internal server error",
+    });
+
+  }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -329,9 +453,12 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
   // database validation
-  const result = await pool.query("SELECT id, full_name , password_hash FROM users WHERE email = $1", [
-    cleanEmail,
-  ]);
+const result = await pool.query(
+  `SELECT id, full_name, password_hash, email_verified
+   FROM users
+   WHERE email = $1`,
+  [cleanEmail]
+);
   
   // check if the user exist
   if (result.rows.length === 0) {
@@ -359,6 +486,19 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       message: "Invalid email or password",
     });
   }
+
+
+  // check if account is verified
+
+  if (!result.rows[0].email_verified) {
+  return res.status(403).json({
+    status: "error",
+    message: "Please verify your email before logging in",
+    requiresVerification: true,
+    userId: result.rows[0].id,
+  });
+}
+
 
   // create jwt 
   const token = jwt.sign(
@@ -550,5 +690,6 @@ module.exports = {
   googleRegister,
   getMe,
   logOut,
-  changePassword
+  changePassword,
+  verifyEmailOTP
 };

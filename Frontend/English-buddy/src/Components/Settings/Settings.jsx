@@ -20,7 +20,7 @@ function Settings() {
       <aside className="side-bar">
         <img className="sidebar-home-logo" src={isDarkMode ? LogoTwo : Logo} alt="EnglishBuddy" />
         <Link to="/Home" className="side-bar-link "><i className="fa-solid fa-home" />Home</Link>
-        <Link to="/search" className="side-bar-link"><i className="fa-solid fa-book" />CEFR TEST</Link>
+        <Link to="/CEFR" className="side-bar-link"><i className="fa-solid fa-book" />CEFR TEST</Link>
         <Link to="reels" className="side-bar-link"><i className="fa-solid fa-spell-check" />Grammer Lessons</Link>
         <Link to="/chats" className="side-bar-link"><i className="fa-solid fa-microphone" />Speaking Practice</Link>
         <Link to="/notifications" className="side-bar-link"><i className="fa-solid  fa-headphones" />Listening Practice</Link>
@@ -102,11 +102,11 @@ function Settings() {
         className="nav-bar notifications-mobile-nav"
         aria-label="Main navigation"
       >
-        <Link to="/" className="nav-link-mobile" aria-label="Home">
+        <Link to="/Home" className="nav-link-mobile" aria-label="Home">
           <i className="fa-solid fa-home" />
         </Link>
-        <Link to="/search" className="nav-link-mobile" aria-label="Search">
-          <i className="fa-solid fa-search" />
+        <Link to="/CEFR" className="nav-link-mobile" aria-label="CEFR">
+          <i className="fa-solid fa-book" />
         </Link>
         <Link to="/reels" className="nav-link-mobile" aria-label="Reels">
           <i className="fa-solid fa-video" />

@@ -30,7 +30,7 @@ try {
 
   otpId = result.rows[0].id;
 
-  // 2. إلغاء أي OTP قديم غير مستخدم
+
   await client.query(
     `UPDATE email_otps
      SET consumed_at = NOW()
@@ -41,7 +41,7 @@ try {
     [userId, "register", otpId]
   );
 
-  // 3. تثبيت التغييرات
+
   await client.query("COMMIT");
 
 } catch (error) {
@@ -108,17 +108,17 @@ const verifyRegistrationOTP = async (userId, otp) => {
       throw new Error("No active OTP found");
     }
 
-    // Check expiration
+
     if (new Date(verification.expires_at) < new Date()) {
       throw new Error("OTP has expired");
     }
 
-    // Check maximum attempts
+   
     if (verification.attempts >= 5) {
       throw new Error("Maximum OTP attempts exceeded");
     }
 
-    // Verify OTP
+
     const isValid = verifyOTP(otp, verification.otp_hash);
 
     if (!isValid) {
@@ -133,7 +133,7 @@ const verifyRegistrationOTP = async (userId, otp) => {
       invalidOTP = true;
 
     } else {
-      // Mark OTP as consumed
+  
       await client.query(
         `UPDATE email_otps
          SET consumed_at = NOW()
@@ -141,7 +141,7 @@ const verifyRegistrationOTP = async (userId, otp) => {
         [verification.id]
       );
 
-      // Verify user email
+
       await client.query(
         `UPDATE users
          SET email_verified = true,

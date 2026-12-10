@@ -249,6 +249,10 @@ border: 1px solid #147A59;
 .reg-page{
     background-image: none;
 }
+
+.create-btn{
+    left: 100px;
+}
 .desk{
     display: block;
     position: relative;

@@ -1,7 +1,7 @@
 import "./Login.css";
 import Logo from "../../assets/LOGO.png";
 import { GoogleLogin } from "@react-oauth/google";
-import bg from "../Login/Register page t.png";
+import bg from "../../assets/f.png";
 import { Mail, LockKeyhole, EyeOff , Eye } from "lucide-react";
 import { Link } from "react-router";
 import { useState } from "react";

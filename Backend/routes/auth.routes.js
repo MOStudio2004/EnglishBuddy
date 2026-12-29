@@ -17,7 +17,10 @@ const {
   getMe,
   logOut,
   changePassword,
-   verifyEmailOTP
+   verifyEmailOTP,
+   getQuestions,
+   calculateScore,
+   getReport,
 } = require("../controllers/auth.controller");
 const csrfMiddleware = require("../middleware/csrf.middleware");
 
@@ -61,6 +64,20 @@ router.post("/logout" , originMiddleware , authMiddleware , logOut);
 
 router.post("/verify-email", originMiddleware, verifyEmailOTP);
 
+
+// core questions
+
+router.post("/core-questions" , originMiddleware , authMiddleware ,getQuestions );
+
+
+// calculate core score
+router.post("/core-test/submit" , originMiddleware , authMiddleware ,calculateScore );
+
+
+// get report
+
+
+router.get("/core-test/report" , originMiddleware , authMiddleware , getReport)
 
 
 router.get("/csrf-token", authMiddleware, (req, res) => {

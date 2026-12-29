@@ -1,5 +1,6 @@
 import { useOutletContext, Link } from "react-router";
 import { useContext } from "react";
+import useCoreReport from "../../hooks/useCoreReport";
 import { ThemeContext } from "../../../context/ThemeContext";
 import "./Home.css";
 import Logo from "../../assets/home-logo.png";
@@ -8,6 +9,7 @@ import { useNavigate } from "react-router";
 
 function Home() {
   const { user } = useOutletContext();
+  const finalGrade = useCoreReport();
   const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
 
@@ -27,6 +29,9 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
     console.error(error);
   }
 }
+
+
+
   return (
     <>
       <aside className="side-bar home-sidebar">
@@ -57,7 +62,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
         </button>
         </div>
         <div className="info-cards">
-          <div className="level"><i className="fa-solid fa-trophy stat-icon" aria-hidden="true" /><div><p className="level-heading">Core</p><p className="cefr-level">B2</p></div></div>
+          <div className="level"><i className="fa-solid fa-trophy stat-icon" aria-hidden="true" /><div><p className="level-heading">Core</p><p className="cefr-level">{finalGrade.finalGrade ?? "--"}</p></div></div>
           <div className="streak"><i className="fa-solid fa-microphone stat-icon" aria-hidden="true" /><div><p className="level-heading">Speaking</p><p className="cefr-level">C1</p></div></div>
                     <div className="time"><i className="fa-solid fa-pencil stat-icon" aria-hidden="true" /><div><p className="level-heading">Writing</p><p className="cefr-level">C2</p></div></div>
 
@@ -113,7 +118,7 @@ const response = await fetch("http://localhost:5000/api/auth/logout" , {
       </main>
       <div className="Nav-bar-mobile">
         <nav className="nav-bar" aria-label="Main navigation">
-          <Link to="/Home" className="nav-link-mobile active" aria-label="Home"><i className="fa-solid fa-home" /></Link>
+          <Link to="/Home" className="nav-link-mobile" aria-label="Home"><i className="fa-solid fa-home" /></Link>
           <Link to="/CEFR" className="nav-link-mobile " aria-label="Search"><i className="fa-solid fa-book" /></Link>
           <Link to="/reels" className="nav-link-mobile" aria-label="Reels"><i className="fa-solid fa-video" /></Link>
           <Link to="/settings" className="nav-link-mobile" aria-label="Settings"><i className="fa-solid fa-gear" /></Link>

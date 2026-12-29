@@ -1,7 +1,7 @@
 .reg-page {
     min-height: 100vh;
     width: 100%;
-    background-image: url('../../assets/mobile register img.png');
+    background-image: url('../../assets/f.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -71,7 +71,7 @@ body.dark .sub-head-reg{
 
 
 .google-btn:hover{
-    background-color: #E5F5EF;
+    background-color: var(--primary-soft);
 }
 .google-img {
     width: 17px;
@@ -160,7 +160,7 @@ body.dark .input-box{
 }
 
 .input-box input:focus{
-border: 1px solid #147A59;
+border: 1px solid var(--primary);
 }
 .terms {
     display: flex;
@@ -174,14 +174,14 @@ border: 1px solid #147A59;
     width: 24px;
     height: 24px;
     flex-shrink: 0;
-    border: 2px solid #147A59;
+    border: 2px solid var(--primary);
     border-radius: 6px;
     cursor: pointer;
     margin-left: 11px;
 }
 
 .check-box:checked {
-    background-color: #147A59;
+    background-color: var(--primary);
 }
 
 
@@ -204,14 +204,14 @@ border: 1px solid #147A59;
 }
 
 .terms-link {
-    color: #147A59;
+    color: var(--primary);
     text-decoration: underline;
     font-weight: 600;
     
 }
 
 .terms-link:visited{
-    color: #147A59;;
+    color: var(--primary);;
 }
 
 .create-btn{
@@ -223,7 +223,7 @@ border: 1px solid #147A59;
     border: none;
     border-radius: 14px;
 
-    background: #5EF0B8;
+    background: var(--primary);
 
     color: white;
     font-size: 18px;
@@ -232,7 +232,7 @@ border: 1px solid #147A59;
 }
 
 .create-btn:hover{
-       background: #43D99F;
+       background: var(--primary-hover);
 
 }
 
@@ -277,11 +277,11 @@ border: 1px solid #147A59;
 }
 
 .success{
-    color: #147A59;
+    color: var(--primary);
 }
 
 .error{
     color: #B42338;
 }
 body.dark .terms-link,
-body.dark .terms-link:visited { color: #5EF0B8; }
+body.dark .terms-link:visited { color: var(--primary); }

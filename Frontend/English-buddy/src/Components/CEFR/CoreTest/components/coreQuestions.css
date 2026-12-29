@@ -1,0 +1,256 @@
+
+
+
+.core-exam-page{
+min-height: 100vh; 
+  background-color: whitesmoke;
+  padding-bottom: 40px; 
+  box-sizing: border-box;
+}
+
+body.dark .core-exam-page{
+    background-color: #111318;
+    color: white;
+}
+
+
+.title-and-info{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+body.dark .title-and-info{
+    background-color: #1b1c20;
+}
+
+.remaining-q , .core-title{
+    margin-left: 20px;
+}
+
+
+.remaining-q{
+    color: rgb(141, 140, 140);
+}
+
+.exam-block{
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    height:auto;
+    min-height: 300px;
+    margin:  24px auto;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    padding: 28px 32px;
+}
+
+body.dark .exam-block{
+    background-color: #1b1c20;
+    border: 1px solid #1b1c20;
+}
+
+.next-btn{
+    width: 100px;
+    align-self: flex-end;
+    margin-right: 20px;
+    padding: 10px 0;
+    border: none;
+    background-color: #2563EB;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+
+}
+
+
+.next-btn:hover{
+    background-color: #183ea7;
+}
+
+
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-options {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+
+.option-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background-color: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark .option-item{
+    background-color: #2b2c2e;
+    border: 1.5px solid #2b2c2e;
+}
+
+.option-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.dark .option-letter{
+    background-color: #151616;
+    color: #6d88ad;
+}
+
+
+.option-text {
+  font-size: 15px;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+body.dark .option-text{
+    color:#77a2e6 ;
+}
+
+
+.option-check {
+  margin-left: auto; 
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.dark .option-check{
+    background-color: #111318;
+    border: 1.5px solid #4a4b4d;
+}
+
+
+.option-item:hover {
+  background-color: #abcceb;
+  border-color: #cbd5e1;
+}
+
+body.dark .option-item:hover{
+      background-color: #495764;
+  border-color: #cbd5e1;
+}
+
+.option-item:hover .option-letter {
+  background-color: #76a4e0;
+  color: #0f766e;
+}
+
+
+.option-item.selected {
+  background-color: #b2d3e2;
+  border-color: #052a53;
+  box-shadow: 0 0 0 0.5px #052a53;
+}
+
+.option-item.selected .option-letter {
+  background-color: #76a4e0;
+  color: #0f766e;
+}
+
+.option-item.selected .option-text {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+body.dark .option-item.selected .option-text{
+    color: #4263a8;
+}
+
+.option-item.selected .option-check {
+  background-color: #1274c4;
+  border-color: #126ec4;
+}
+
+
+.option-item.selected .option-check::after {
+  content: "";
+  width: 6px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  box-sizing: border-box;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+
+.option-item:has(.answer-options:focus-visible) {
+  outline: 2px solid #082063;
+  outline-offset: 2px;
+}
+
+
+.question{
+    margin-left: 15px;
+}
+
+.exit-test-btn{
+    text-decoration: none;
+    flex-shrink: 0;
+    white-space: nowrap;
+  transition: opacity 0.2s ease;
+ background-color: #2563EB;
+ padding: 10px 0;
+ border-radius: 10px;
+ width: 90px;
+ align-self: flex-end;
+ text-align: center;
+ position: absolute;
+ top: 70px;
+ color: white;
+}
+
+.exit-test-btn:hover{
+    background-color: #183ea7;
+}
+
+@media (min-width: 768px){
+    .exit-test-btn{
+         top: 15px;
+    }
+}

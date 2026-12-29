@@ -23,10 +23,13 @@ import Personal from './Components/Settings/personalInfo'
 import PasswordChange from "./Components/Settings/passwordChange"
 import { ThemeContext } from "../context/ThemeContext";
 import Core from "./Components/CEFR/core";
-
+import CoreTest from "./Components/CEFR/CoreTest/components/coreQuestionExam";
 import Speaking from "./Components/CEFR/speaking";
 
 import Writing from"./Components/CEFR/writing";
+
+
+import CoreReport from "./Components/CEFR/core-report";
 
 function AnimatedRoutes() {
 
@@ -122,6 +125,20 @@ function AnimatedRoutes() {
               <Motion>
                 <Writing />
               </Motion>
+            }/>   
+
+            <Route path='/CEFR/core-test/Test' element={
+              <Motion>
+                <CoreTest />
+              </Motion>
+              
+            }/>
+
+            <Route path='/CEFR/core-test/report' element={
+              <Motion>
+                <CoreReport />
+              </Motion>
+              
             }/>                       
           </Route>
 

@@ -24,7 +24,7 @@ body.dark .cancel-btn{
 
 
 .cancel-btn:hover{
- background-color: rgb(97, 175, 129);
+ background-color: #DBEAFE;
  border-radius: 10px;
 }
 
@@ -39,7 +39,7 @@ body.dark .fa-x{
 .about{
     text-align: center;
     margin-bottom: 80px;
-    color:rgb(54, 114, 79); ;
+    color:#20242C; ;
 }
 
 .info-test{
@@ -52,7 +52,7 @@ body.dark .fa-x{
 
 .info-para{
     font-size: 18px;
-    color: rgb(68, 145, 100);;
+    color: #64748B;;
 }
 
 .list{
@@ -93,7 +93,7 @@ body.dark .list li {
 .start-btn-info{
 text-decoration: none;
 display: inline-block;
-background-color: rgb(68, 145, 100);
+background-color: #64748B;
 color: black;
 padding: 10px;
 width: 300px;
@@ -103,6 +103,6 @@ cursor: pointer;
 }
 
 .start-btn-info:hover{
-    background-color: rgb(12, 43, 25);
+    background-color: #1D4ED8;
     color: white;
 }

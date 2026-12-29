@@ -114,8 +114,8 @@
 
 .continue-btn {
   border: none;
-  background-color: #147A59;
-  color: var(--text-primary);
+  background-color: var(--primary);
+  color: #FFFFFF;
   border-radius: 10px;
   height: 40px;
   cursor: pointer;
@@ -127,7 +127,7 @@
 }
 
 .continue-btn:hover {
-  background-color: #43D99F;
+  background-color: var(--primary-hover);
 }
 .level-cefr,
 .continue,
@@ -154,7 +154,7 @@
 }
 
 .practice-header a {
-  color: #147A59;
+  color: var(--primary);
   font-size: 13px;
   text-decoration: none;
 }
@@ -175,7 +175,7 @@
   gap: 15px;
 
   background-color: var(--surface);
-  border: 1px solid #E5F5EF;
+  border: 1px solid var(--primary-soft);
   border-radius: 12px;
 
   padding: 15px;
@@ -197,15 +197,15 @@
 }
 
 .speaking-icon {
-  background-color: #E5F5EF;
+  background-color: var(--primary-soft);
 }
 
 .vocabulary-icon {
-  background-color: #E5F5EF;
+  background-color: var(--primary-soft);
 }
 
 .writing-icon {
-  background-color: #E5F5EF;
+  background-color: var(--primary-soft);
 }
 
 /* Card Text */
@@ -235,17 +235,17 @@
   padding: 8px 15px;
 
   background-color: var(--surface);
-  color: #147A59;
+  color: var(--primary);
 
-  border: 1px solid #147A59;
+  border: 1px solid var(--primary);
   border-radius: 10px;
 
   cursor: pointer;
 }
 
 .practice-info button:hover {
-  background-color: #147A59;
-  color: var(--text-primary);
+  background-color: var(--primary);
+  color: #FFFFFF;
 }
 
 @media (min-width: 768px) {
@@ -275,15 +275,15 @@
   display: none;
 }
 .quick-title i {
-  color: #147A59;
+  color: var(--primary);
   margin-right: 8px;
 }
 .speaking-icon,
 .vocabulary-icon {
-  color: #147A59;
+  color: var(--primary);
 }
 .writing-icon {
-  color: #147A59;
+  color: var(--primary);
 }
 .learning-progress {
   display: none;
@@ -302,7 +302,7 @@
   display: block;
   width: 65%;
   height: 100%;
-  background: #5EF0B8;
+  background: var(--primary);
   border-radius: inherit;
 }
 .skills-section {
@@ -314,7 +314,7 @@
   font-size: 20px;
 }
 .skills-section > h2 i {
-  color: #147A59;
+  color: var(--primary);
   margin-right: 8px;
 }
 .skills-card {
@@ -349,7 +349,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #5EF0B8;
+  background: var(--primary);
 }
 
 
@@ -365,7 +365,7 @@
   position: absolute;
   top: 25px;
   right: 10px;
-  background-color: #147A59;
+  background-color: var(--primary);
   color: var(--text-primary);
   padding: 10px;
   border-radius: 10px;
@@ -374,7 +374,7 @@
 }
 
 .log-out-btn:hover{
-  background-color: #43D99F;
+  background-color: var(--primary-hover);
 }
 
 
@@ -419,8 +419,8 @@
     width: 46px;
     height: 46px;
     border-radius: 12px;
-    background: #E5F5EF;
-    color: #147A59;
+    background: var(--primary-soft);
+    color: var(--primary);
     font-size: 23px;
   }
   .streak .stat-icon {
@@ -477,8 +477,8 @@
     height: 32px;
     margin-right: 12px;
     border-radius: 50%;
-    background: #5EF0B8;
-    color: var(--text-primary);
+    background: var(--primary);
+    color: #FFFFFF;
     font-size: 13px;
   }
   .level-badge {
@@ -489,7 +489,7 @@
     height: 74px;
     margin-right: 20px;
     border-radius: 15px;
-    background: #5EF0B8;
+    background: var(--primary);
     color: #20242C;
     font:
       700 28px Arial,
@@ -521,7 +521,7 @@
     bottom: 30px;
     width: auto;
     padding: 0 20px;
-    background: #5EF0B8;
+    background: var(--primary);
   }
   .learning-tip {
     position: relative;
@@ -536,7 +536,7 @@
     font-size: 16px;
   }
   .learning-tip h2 i {
-    color: #147A59;
+    color: var(--primary);
     margin-right: 8px;
   }
   .learning-tip p {
@@ -549,7 +549,7 @@
     position: absolute;
     right: 15px;
     bottom: 25px;
-    color: #147A59;
+    color: var(--primary);
     font-size: 42px;
   }
   .daily-practice {
@@ -636,8 +636,8 @@
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: #E5F5EF;
-    color: #147A59;
+    background: var(--primary-soft);
+    color: var(--primary);
     font-size: 20px;
   }
   .Home .streak .stat-icon {
@@ -697,13 +697,13 @@ body.dark .practice-card {
 }
 
 body.dark .practice-card button {
-  background-color: #147A59;
-  color: var(--text-primary);
+  background-color: var(--primary);
+  color: #FFFFFF;
   border: none;
 }
 
 body.dark .practice-card button:hover {
-  background-color: #43D99F;
+  background-color: var(--primary-hover);
   color: var(--text-primary);
   border: none;
 }
@@ -729,4 +729,4 @@ body.dark .practice-header a,
 body.dark .quick-title i,
 body.dark .skills-section > h2 i,
 body.dark .learning-tip h2 i,
-body.dark .tip-icon { color: #5EF0B8; }
+body.dark .tip-icon { color: var(--primary); }

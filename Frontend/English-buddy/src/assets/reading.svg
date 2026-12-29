@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="readingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#readingGrad)" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+  <g fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 42 C52 38 41 38 33 41 V78 C41 75 52 75 60 79 Z" />
+    <path d="M60 42 C68 38 79 38 87 41 V78 C79 75 68 75 60 79 Z" />
+    <line x1="41" y1="51" x2="52" y2="51" stroke-width="3.2" />
+    <line x1="41" y1="59" x2="52" y2="59" stroke-width="3.2" />
+    <line x1="41" y1="67" x2="52" y2="67" stroke-width="3.2" />
+    <line x1="68" y1="51" x2="79" y2="51" stroke-width="3.2" />
+    <line x1="68" y1="59" x2="79" y2="59" stroke-width="3.2" />
+    <line x1="68" y1="67" x2="79" y2="67" stroke-width="3.2" />
+  </g>
+</svg>

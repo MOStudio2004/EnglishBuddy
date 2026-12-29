@@ -1,0 +1,184 @@
+.cefr-banner {
+  border-radius: 24px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  margin-top: 40px;
+  margin-bottom: 60px;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 50%),
+    radial-gradient(circle at 40% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(110deg, #b8d8ff 0%, #d4e8ff 45%, #e3f0ff 100%);
+}
+
+
+body.dark .cefr-banner{
+  background:
+    radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 50%),
+    radial-gradient(circle at 40% 50%, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0) 60%),
+    linear-gradient(110deg, #161b2e 0%, #1a233d 45%, #172033 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cefr-mascot img {
+  width: 140px;
+  height: auto;
+  display: block;
+}
+
+.cefr-level-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 18px 32px;
+  text-align: center;
+  min-width: 210px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+
+body.dark .cefr-level-card{
+  background-color: #161b2e;
+}
+
+.cefr-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+body.dark .cefr-label{
+  color: #f8fafc;
+}
+.cefr-level-text {
+  font-size: 56px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.05;
+}
+
+body.dark .cefr-level-text{
+  color: #f8fafc;
+}
+
+.cefr-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.76);
+}
+
+body.dark .cefr-badge{
+  background-color: #314170;
+  color: #f8fafc;
+}
+
+.cefr-divider {
+  width: 1px;
+  height: 110px;
+  background-color: rgba(30, 41, 59, 0.15);
+}
+
+body.dark .cefr-divider{
+  background-color: rgba(63, 99, 156, 0.774);
+}
+
+.cefr-score-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cefr-score-numbers {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.score-main {
+  font-size: 42px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+body.dark .score-main{
+  color: #f8fafc;
+}
+
+.score-max {
+  font-size: 26px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+body.dark .score-max{
+  color: #b8d8ff;
+}
+
+.cefr-progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cefr-progress-track {
+  flex: 1;
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cefr-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.cefr-percentage {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  min-width: 36px;
+}
+
+.cefr-message {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: #334155;
+  font-weight: 500;
+}
+
+body.dark .cefr-message{
+  color: #f8fafcb2;
+}
+
+
+@media (max-width: 768px) {
+  .cefr-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  .cefr-divider {
+    width: 100%;
+    height: 1px;
+  }
+  .cefr-score-section {
+    width: 100%;
+    align-items: center;
+  }
+  .cefr-progress-wrapper {
+    width: 100%;
+  }
+}

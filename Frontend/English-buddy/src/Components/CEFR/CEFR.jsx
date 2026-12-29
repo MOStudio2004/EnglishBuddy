@@ -6,10 +6,12 @@ import { ThemeContext } from "../../../context/ThemeContext";
 import greenLogo from "../../assets/Green Shield Badge.png";
 import purpleLogo from "../../assets/Purple Shield Badge.png";
 import blueLogo from "../../assets/logo.svg";
+import useCoreReport from "../../hooks/useCoreReport";
+
 import "./CEFR.css"
 function CEFR () {
 const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
-
+const finalGrade = useCoreReport();
     return(
         <>
        <aside className="side-bar home-sidebar">
@@ -41,7 +43,7 @@ const { isDarkMode, setIsDarkMode } = useContext(ThemeContext);
   <div className="card-row">
     <div className="logo-wrapper">
       <img className="logo-card" src={greenLogo} alt="logo" />
-      <p className="score">--</p>
+      <p className="score">{finalGrade.finalGrade ?? "--"}</p>
     </div>
 
     <div className="card-text">

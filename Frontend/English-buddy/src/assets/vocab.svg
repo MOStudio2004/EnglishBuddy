@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="vocabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#15803D" />
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="54" fill="url(#vocabGrad)" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+  <g fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M60 44 C52 38 40 38 32 42 V76 C40 72 52 72 60 78 Z" fill="#F8FAFC" fill-opacity="0.18" />
+    
+    <path d="M60 44 C68 38 80 38 88 42 V76 C80 72 68 72 60 78 Z" fill="#F8FAFC" fill-opacity="0.18" />
+    
+    <line x1="40" y1="53" x2="52" y2="53" stroke-width="3.5" />
+    <line x1="40" y1="62" x2="52" y2="62" stroke-width="3.5" />
+    <line x1="68" y1="53" x2="80" y2="53" stroke-width="3.5" />
+    <line x1="68" y1="62" x2="80" y2="62" stroke-width="3.5" />
+  </g>
+</svg>
